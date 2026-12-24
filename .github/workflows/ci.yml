@@ -1,0 +1,27 @@
+name: Student Attendance Portal CI
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    name: Build & Test (Java 21 + Maven)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run unit tests, MockMvc integration tests, and package JAR
+        run: mvn -B -ntp clean verify

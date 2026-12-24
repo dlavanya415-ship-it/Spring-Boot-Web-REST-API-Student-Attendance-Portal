@@ -1,0 +1,46 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+
+spring:
+  application:
+    name: student-attendance-portal
+  mvc:
+    problemdetails:
+      enabled: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+attendance:
+  dataset-size: ${ATTENDANCE_DATASET_SIZE:50000}
+  default-page-size: ${ATTENDANCE_DEFAULT_PAGE_SIZE:25}
+  max-page-size: ${ATTENDANCE_MAX_PAGE_SIZE:200}
+  max-query-length: ${ATTENDANCE_MAX_QUERY_LENGTH:120}
+  seed-random-value: ${ATTENDANCE_SEED_RANDOM_VALUE:22}
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:5173
+      - http://127.0.0.1:3000
+    allowed-methods:
+      - GET
+      - OPTIONS
+    allowed-headers:
+      - Accept
+      - Content-Type
+      - Origin
+    allow-credentials: false
+    max-age-seconds: 3600
+  budgets:
+    seed-ms: ${ATTENDANCE_BUDGET_SEED_MS:2500}
+    query-ms: ${ATTENDANCE_BUDGET_QUERY_MS:100}
+
+logging:
+  level:
+    root: INFO
+    com.portal.attendance: INFO

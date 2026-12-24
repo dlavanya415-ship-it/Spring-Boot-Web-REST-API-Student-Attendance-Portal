@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance Portal",
+  "description": "Level 22 Java 21 Spring Boot REST API and interactive 50,000-record attendance explorer with Jakarta Bean Validation, explicit CORS allow-listing, timing budgets, JUnit 5/MockMvc tests, CI, and documentation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
